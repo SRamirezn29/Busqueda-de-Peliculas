@@ -1,0 +1,97 @@
+﻿@model CatalogoVm;
+@{
+    ViewData["Title"] = "BuscarPorGenero";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<form id="frmcatalogo">
+    <div class="form-group">
+        <label asp-for="GeneroId" class="control-label">Seleccione Género</label>
+        <select asp-for="GeneroId" asp-items="Model.Generos" class="form-control" id="ddlGenero">
+            <option value="">-- Seleccione un género --</option>
+        </select>
+        <button type="button" id="btnbuscar" class="btn btn-primary mt-2">Buscar por Género</button>
+    </div>
+</form>
+
+<div class="ScrollB" id="Tabla">
+    <table class="table table-bordered table-striped" id="detalle">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Duración (horas)</th>
+                <th>Género</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Fecha Lanzamiento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Los datos se cargarán aquí via AJAX -->
+        </tbody>
+    </table>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#detalle').hide();
+
+            $('#btnbuscar').click(function () {
+                var tbl = $('#detalle tbody');
+                tbl.empty();
+
+                var generoId = $('#ddlGenero').val();
+
+                if (!generoId) {
+                    alert("Por favor seleccione un género");
+                    return;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("BuscarCatalogoPorGenero", "Catalogo")',
+                    data: {
+                        GeneroId: generoId,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    dataType: "json",
+                    success: function (data) {
+                        if (data && data.isValid) {
+                            var html = "";
+                            if (data.data && data.data.length > 0) {
+                                for (var i = 0; i < data.data.length; i++) {
+                                    var catalogo = data.data[i];
+                                    html += "<tr>" +
+                                        "<td>" + (catalogo.nombre || '') + "</td>" +
+                                        "<td>" + (catalogo.duracionHoras || '0') + "</td>" +
+                                        "<td>" + (catalogo.genero ? catalogo.genero.descripcion : 'N/A') + "</td>" +
+                                        "<td>" + (catalogo.tipo ? catalogo.tipo.descripcion : 'N/A') + "</td>" +
+                                        "<td>" + (catalogo.descripcion || '') + "</td>" +
+                                        "<td>" + (catalogo.fechaLanzamiento ? new Date(catalogo.fechaLanzamiento).toLocaleDateString() : 'N/A') + "</td>" +
+                                        "<td>" +
+                                        '<a class="btn btn-info btn-sm" href="/Catalogo/Editar?Id=' + catalogo.id + '">Editar</a> ' +
+                                        '<a class="btn btn-danger btn-sm" href="/Catalogo/Eliminar?Id=' + catalogo.id + '">Eliminar</a>' +
+                                        "</td>" +
+                                    "</tr>";
+                                }
+                                $('#detalle').show();
+                                tbl.append(html);
+                            } else {
+                                html = "<tr><td colspan='7' class='text-center'>No se encontraron catálogos para este género</td></tr>";
+                                $('#detalle').show();
+                                tbl.append(html);
+                            }
+                        } else {
+                            alert(data.message || "Error en la búsqueda");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        alert("Error al buscar catálogos. Por favor intente nuevamente.");
+                    }
+                });
+            });
+        });
+    </script>
+}

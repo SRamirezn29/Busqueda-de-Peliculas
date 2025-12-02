@@ -1,0 +1,92 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|c:\\users\\diego ramirez\\documents\\practicaexamen\\examen1\\examen1\\controllers\\catalogocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|solutionrelative:examen1\\controllers\\catalogocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|c:\\users\\diego ramirez\\documents\\practicaexamen\\examen1\\examen1\\views\\catalogo\\buscar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|solutionrelative:examen1\\views\\catalogo\\buscar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|c:\\users\\diego ramirez\\documents\\practicaexamen\\examen1\\examen1\\views\\catalogo\\buscarportipo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|solutionrelative:examen1\\views\\catalogo\\buscarportipo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|c:\\users\\diego ramirez\\documents\\practicaexamen\\examen1\\examen1\\views\\catalogo\\buscarporgenero.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E890876C-5CC7-46AC-9786-11AE7F2EC24D}|examen1\\examen1.csproj|solutionrelative:examen1\\views\\catalogo\\buscarporgenero.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 166,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Buscar.cshtml",
+              "DocumentMoniker": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Views\\Catalogo\\Buscar.cshtml",
+              "RelativeDocumentMoniker": "examen1\\Views\\Catalogo\\Buscar.cshtml",
+              "ToolTip": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Views\\Catalogo\\Buscar.cshtml",
+              "RelativeToolTip": "examen1\\Views\\Catalogo\\Buscar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T02:56:39.892Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BuscarPorGenero.cshtml",
+              "DocumentMoniker": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Views\\Catalogo\\BuscarPorGenero.cshtml",
+              "RelativeDocumentMoniker": "examen1\\Views\\Catalogo\\BuscarPorGenero.cshtml",
+              "ToolTip": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Views\\Catalogo\\BuscarPorGenero.cshtml",
+              "RelativeToolTip": "examen1\\Views\\Catalogo\\BuscarPorGenero.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF0AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T02:41:57.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BuscarPorTipo.cshtml",
+              "DocumentMoniker": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Views\\Catalogo\\BuscarPorTipo.cshtml",
+              "RelativeDocumentMoniker": "examen1\\Views\\Catalogo\\BuscarPorTipo.cshtml",
+              "ToolTip": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Views\\Catalogo\\BuscarPorTipo.cshtml",
+              "RelativeToolTip": "examen1\\Views\\Catalogo\\BuscarPorTipo.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T02:40:48.007Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CatalogoController.cs",
+              "DocumentMoniker": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Controllers\\CatalogoController.cs",
+              "RelativeDocumentMoniker": "examen1\\Controllers\\CatalogoController.cs",
+              "ToolTip": "C:\\Users\\Diego Ramirez\\Documents\\PracticaExamen\\examen1\\examen1\\Controllers\\CatalogoController.cs",
+              "RelativeToolTip": "examen1\\Controllers\\CatalogoController.cs",
+              "ViewState": "AgIAAAoBAAAAAAAAAAAIwCcBAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T01:50:44.245Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

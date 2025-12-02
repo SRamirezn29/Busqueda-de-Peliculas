@@ -1,0 +1,129 @@
+﻿@model CatalogoVm;
+@{
+    ViewData["Title"] = "Buscar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<form id="frmcatalogo">
+    <div class="row">
+        <div class="danger">
+            @if (TempData["mensaje"] != null)
+            {
+                <div class="alert alert-warning alert-dismissible" role="alert">
+                    <p>@TempData["mensaje"]</p>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Nombre" class="control-label">Nombre del Catálogo</label>
+        <input asp-for="Nombre" class="form-control" id="txtNombre" placeholder="Ingrese el nombre a buscar" />
+        <button type="button" id="btnbuscar" class="btn btn-primary">Buscar</button>
+    </div>
+
+    <div class="ScrollB" id="Tabla">
+        <table class="table table-bordered table-striped" id="detalle">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Duración (horas)</th>
+                    <th>Género</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Fecha Lanzamiento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Los datos se cargarán aquí via AJAX -->
+            </tbody>
+        </table>
+    </div>
+    <br />
+</form>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#detalle').hide();
+
+            $('#btnbuscar').click(function () {
+                var tbl = $('#detalle tbody');
+                tbl.empty();
+
+                var nombre = $('#txtNombre').val();
+
+                if (!nombre || nombre.trim() === '') {
+                    alert("Por favor ingrese un nombre para buscar");
+                    return;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("BuscarCatalogo", "Catalogo")',
+                    data: {
+                        Nombre: nombre,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    dataType: "json",
+                    success: function (data) {
+                        console.log("Respuesta completa:", data);
+
+                        if (data) {
+                            if (data.isValid) {
+                                var html = "";
+                                if (data.data && data.data.length > 0) {
+                                    for (var i = 0; i < data.data.length; i++) {
+                                        var catalogo = data.data[i];
+                                        html += "<tr>" +
+                                            "<td>" + (catalogo.nombre || '') + "</td>" +
+                                            "<td>" + (catalogo.duracionHoras || '0') + " horas</td>" +
+                                            "<td>" + (catalogo.genero ? catalogo.genero.descripcion : 'N/A') + "</td>" +
+                                            "<td>" + (catalogo.tipo ? catalogo.tipo.descripcion : 'N/A') + "</td>" +
+                                            "<td>" + (catalogo.descripcion || '') + "</td>" +
+                                            "<td>" + (catalogo.fechaLanzamiento ? new Date(catalogo.fechaLanzamiento).toLocaleDateString() : 'N/A') + "</td>" +
+                                            "<td>" +
+                                            '<a class="btn btn-info btn-sm" href="/Catalogo/Editar?Id=' + catalogo.id + '">Editar</a> ' +
+                                            '<a class="btn btn-danger btn-sm" href="/Catalogo/Eliminar?Id=' + catalogo.id + '">Eliminar</a>' +
+                                            "</td>" +
+                                        "</tr>";
+                                    }
+                                    $('#detalle').show();
+                                    tbl.append(html);
+                                } else {
+                                    html = "<tr><td colspan='7' class='text-center'>No se encontraron catálogos</td></tr>";
+                                    $('#detalle').show();
+                                    tbl.append(html);
+                                }
+
+                                if (data.message) {
+                                    alert(data.message);
+                                }
+                            } else {
+                                alert(data.message || "Error en la búsqueda");
+                            }
+                        } else {
+                            console.error("Respuesta vacía:", data);
+                            alert("Error en la respuesta del servidor");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error en AJAX:", xhr.responseText);
+                        alert("Error al buscar catálogos. Por favor intente nuevamente.");
+                    }
+                });
+            });
+
+            $('#txtNombre').keypress(function(e){
+                if(e.which == 13){
+                    e.preventDefault();
+                    $('#btnbuscar').click();
+                }
+            });
+        });
+    </script>
+}
